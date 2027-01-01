@@ -5,6 +5,8 @@ on:
     paths:
       - "training/prepare_public_dataset.py"
       - "training/test_prepare_public_dataset.py"
+      - "training/validate_manifest.py"
+      - "training/test_validate_manifest.py"
       - ".github/workflows/dataset-filter-tests.yml"
   pull_request:
     paths:
@@ -20,6 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install pandas
       - name: Run metadata filter unit tests
         working-directory: training
         run: python -m unittest -v test_prepare_public_dataset.py test_validate_manifest.py
