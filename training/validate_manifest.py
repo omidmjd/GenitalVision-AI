@@ -23,7 +23,7 @@ REQUIRED = {
     "image_path", "patient_id", "label", "image_sha256",
     "source_name", "source_url", "license_code", "license_url",
     "attribution", "third_party_content_excluded", "ai_training_allowed",
-    "clinical_relevance_reviewed", "label_evidence", "reviewer",
+    "clinical_relevance_reviewed", "privacy_screened", "no_identifying_features", "adult_patient_confirmed", "label_evidence", "reviewer",
     "approval_status",
 }
 
@@ -85,6 +85,12 @@ def validate_manifest(manifest: Path, image_root: Path) -> list[str]:
             errors.append(f"line {line}: third-party content exclusion is not confirmed")
         if not yes(row["clinical_relevance_reviewed"]):
             errors.append(f"line {line}: clinical relevance review is not complete")
+        if not yes(row["privacy_screened"]):
+            errors.append(f"line {line}: privacy screening is not complete")
+        if not yes(row["no_identifying_features"]):
+            errors.append(f"line {line}: image may contain identifying features")
+        if not yes(row["adult_patient_confirmed"]):
+            errors.append(f"line {line}: adult patient status is not confirmed")
         if str(row["approval_status"]).strip().lower() != "approved":
             errors.append(f"line {line}: approval_status must be approved")
         if license_code == "cc-by" and not str(row["attribution"]).strip():
