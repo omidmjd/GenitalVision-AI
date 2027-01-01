@@ -12,7 +12,7 @@ import csv
 import re
 from pathlib import Path
 
-ALLOWED_LAION = {"cc0", "cc-by", "cc-by-sa"}
+ALLOWED_LAION = {"cc0", "cc-by"}
 THIRD_PARTY_RE = re.compile(
     r"reprint(?:ed)?|adapt(?:ed)? with permission|courtesy of|used with permission|"
     r"copyright (?:belongs|held)|©\s", re.IGNORECASE
@@ -52,9 +52,16 @@ def candidate(row: dict[str, str], source: str) -> tuple[bool, str]:
             return False, "license_not_in_CC0_BY_BY-SA_allowlist"
         if str(row.get("derm_match", "")).strip() not in {"1", "1.0", "true", "True"}:
             return False, "not_prefiltered_as_dermatology"
-        modalities = str(row.get("modalities", "")).lower()
-        if "clinical" not in modalities:
+        modalities = row.get("modalities", "")
+        if isinstance(modalities, (list, tuple)):
+            modality_text = " ".join(str(item) for item in modalities).lower()
+        else:
+            modality_text = str(modalities).lower()
+        if "clinical" not in modality_text:
             return False, "not_prefiltered_as_clinical_modality"
+        content_type = str(row.get("content_type", "")).strip().lower()
+        if content_type and content_type != "clinical_photo":
+            return False, "content_type_not_clinical_photo"
     elif source == "dermalit-140k":
         if lic != "cc-by":
             return False, "not_plain_CC_BY"
