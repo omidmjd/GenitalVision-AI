@@ -108,7 +108,7 @@ def main():
     seed_everything(args.seed)
     manifest_errors = validate_manifest(Path(args.manifest), Path(args.image_root))
     if manifest_errors:
-        raise SystemExit("Manifest validation failed:\\n- " + "\\n- ".join(manifest_errors))
+        raise SystemExit("Manifest validation failed:\n- " + "\n- ".join(manifest_errors))
     df = pd.read_csv(args.manifest)
     required = {"image_path", "patient_id", "label"}
     missing = required - set(df.columns)
