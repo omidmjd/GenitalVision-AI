@@ -37,11 +37,11 @@ def normalize_license(value: object) -> str:
     value = value.replace("https://creativecommons.org/licenses/", "")
     value = value.replace("http://creativecommons.org/licenses/", "")
     value = value.strip("/")
-    if value in {"by", "by/4.0", "by-4.0"}:
+    if value in {"by", "by/4.0", "by-4.0", "cc-by-4.0", "cc-by/4.0"}:
         return "cc-by"
     if value.startswith("by/"):
         return "cc-by"
-    if value in {"cc0-1.0", "cc-zero", "zero"}:
+    if value in {"cc0-1.0", "cc0 1.0", "cc-zero", "zero"}:
         return "cc0"
     return value.replace(" ", "-")
 
@@ -69,7 +69,7 @@ def validate_manifest(manifest: Path, image_root: Path) -> list[str]:
     for idx, row in frame.iterrows():
         line = idx + 2
         for field in ("patient_id", "image_path", "image_sha256", "source_name",
-                      "source_url", "license_url", "label_evidence", "reviewer"):
+                      "source_url", "license_code", "license_url", "label_evidence", "reviewer"):
             if not str(row[field]).strip():
                 errors.append(f"line {line}: {field} is required")
 
