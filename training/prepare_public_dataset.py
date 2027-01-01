@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 ALLOWED_LAION = {"cc0", "cc-by"}
-GENITAL_TERMS = re.compile(r"genital|anogenital|penis|penile|vulva|vulvar|vaginal|scrot|perianal|anal\\s+(?:lesion|wart)|condylom|hpv|herpes simplex|molluscum contagiosum", re.IGNORECASE)
+GENITAL_TERMS = re.compile(r"genital|anogenital|penis|penile|vulva|vulvar|vaginal|scrot|perianal|anal\s+(?:lesion|wart)|condylom|hpv|herpes simplex|molluscum contagiosum", re.IGNORECASE)
 
 THIRD_PARTY_RE = re.compile(
     r"reprint(?:ed)?|adapt(?:ed)? with permission|courtesy of|used with permission|"
