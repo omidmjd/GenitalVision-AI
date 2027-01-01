@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GenitalVision AI — clinician-supervised genital lesion assessment prototype">
+<title>GenitalVision AI</title>
+<style>
+:root{--navy:#102c40;--teal:#147d86;--teal2:#e7f5f4;--ink:#172b3a;--muted:#667887;--line:#dce6eb;--bg:#f3f7f9;--white:#fff;--amber:#fff4dc;--red:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(115deg,var(--navy),#17576a);color:white;padding:22px max(20px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid #ffffff66;border-radius:14px;display:grid;place-items:center;font-size:22px}.brand h1{font-size:21px;margin:0}.brand small{display:block;opacity:.8;font-size:11px}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:700}.lang{background:#ffffff20;color:white;border:1px solid #ffffff55}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.hero h2{margin:0;font-size:25px}.muted{color:var(--muted);font-size:13px}
+.notice{padding:13px 16px;border-radius:13px;background:var(--amber);border:1px solid #efd69e;font-size:13px;margin-bottom:18px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 6px 24px #18384a08}.card h3{font-size:17px;margin:0 0 12px}
+.step{font-size:12px;color:var(--teal);font-weight:bold}.drop{border:2px dashed #9bbdc4;background:#f8fcfc;border-radius:13px;padding:18px;text-align:center}
+input[type=file]{max-width:100%;font-size:13px}.preview{display:none;max-width:100%;max-height:230px;margin:14px auto 0;border-radius:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:bold;font-size:13px;display:block;margin:10px 0 5px}select{width:100%;padding:10px;border:1px solid #cbd8df;border-radius:9px;background:white}
+.primary{background:var(--teal);color:white}.secondary{background:#edf3f5;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:12px;margin-top:14px}.check input{margin-top:7px}
+.result{display:none;margin-top:16px;background:var(--teal2);border:1px solid #b9dfdc;padding:15px;border-radius:12px;font-size:13px}
+.tag{display:inline-block;background:#edf3f5;border-radius:30px;padding:4px 9px;font-size:11px;margin:3px}
+.side-list{padding-right:20px;font-size:13px}.side-list li{margin:6px 0}.alert{background:var(--red);border:1px solid #f1c7c3;border-radius:12px;padding:12px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:28px}
+[dir=ltr] .side-list{padding-left:20px;padding-right:0}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.hero{display:block}.hero h2{font-size:21px}.fields{grid-template-columns:1fr}header{padding:16px 18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">✚</div><div><h1>GenitalVision AI</h1><small>AI-assisted lesion assessment · Research prototype</small></div></div><button class="lang" id="langBtn">English</button></header>
+<main>
+<div class="hero"><div><div class="step" data-fa="نسخه پژوهشی ۰٫۱" data-en="RESEARCH PROTOTYPE 0.1">نسخه پژوهشی ۰٫۱</div><h2 data-fa="ارزیابی ضایعات پوستی ناحیه تناسلی" data-en="Genital skin lesion assessment">ارزیابی ضایعات پوستی ناحیه تناسلی</h2><div class="muted" data-fa="رابط اولیه برای ثبت اطلاعات و آماده‌سازی ارزیابی تحت نظارت پزشک" data-en="An initial intake interface for clinician-supervised assessment">رابط اولیه برای ثبت اطلاعات و آماده‌سازی ارزیابی تحت نظارت پزشک</div></div></div>
+<div class="notice"><b data-fa="محدودیت پزشکی:" data-en="Medical limitation:">محدودیت پزشکی:</b> <span data-fa="این نسخه مدل هوش مصنوعی تشخیصی ندارد و احتمال HPV یا تشخیص بیماری را از روی عکس محاسبه نمی‌کند. نتیجه آن جایگزین معاینه پزشک نیست." data-en="This build has no diagnostic AI model and does not calculate HPV probability or diagnose from images. It is not a substitute for an in-person clinical examination.">این نسخه مدل هوش مصنوعی تشخیصی ندارد و احتمال HPV یا تشخیص بیماری را از روی عکس محاسبه نمی‌کند. نتیجه آن جایگزین معاینه پزشک نیست.</span></div>
+<div class="layout">
+<section class="card">
+<div class="step" data-fa="مرحله ۱" data-en="STEP 1">مرحله ۱</div><h3 data-fa="انتخاب تصویر (اختیاری)" data-en="Select an image (optional)">انتخاب تصویر (اختیاری)</h3>
+<div class="drop"><p class="muted" data-fa="برای حفظ حریم خصوصی، تصویر در این نمونه فقط به‌صورت محلی پیش‌نمایش داده می‌شود." data-en="For privacy, this prototype only previews the image locally in your browser.">برای حفظ حریم خصوصی، تصویر در این نمونه فقط به‌صورت محلی پیش‌نمایش داده می‌شود.</p><input type="file" id="photo" accept="image/*"><img id="preview" class="preview" alt="Local image preview"><div class="muted" id="fileInfo"></div></div>
+<div class="step" style="margin-top:20px" data-fa="مرحله ۲" data-en="STEP 2">مرحله ۲</div><h3 data-fa="اطلاعات بالینی" data-en="Clinical information">اطلاعات بالینی</h3>
+<div class="fields">
+<div><label for="duration" data-fa="مدت وجود ضایعه" data-en="Duration">مدت وجود ضایعه</label><select id="duration"><option value="">انتخاب کنید</option><option>کمتر از یک هفته</option><option>۱ تا ۴ هفته</option><option>۱ تا ۶ ماه</option><option>بیش از ۶ ماه</option><option>نامشخص</option></select></div>
+<div><label for="growth" data-fa="روند تغییر" data-en="Change over time">روند تغییر</label><select id="growth"><option value="">انتخاب کنید</option><option>در حال افزایش</option><option>بدون تغییر</option><option>در حال کاهش</option><option>نامشخص</option></select></div>
+<div><label for="symptoms" data-fa="علائم همراه" data-en="Associated symptoms">علائم همراه</label><select id="symptoms"><option value="">انتخاب کنید</option><option>بدون علامت</option><option>خارش</option><option>درد یا سوزش</option><option>زخم یا خونریزی</option><option>ترشح</option><option>چند مورد</option></select></div>
+<div><label for="site" data-fa="محل ضایعه" data-en="Lesion location">محل ضایعه</label><select id="site"><option>انتخاب نشده</option><option>پوست ناحیه تناسلی</option><option>کشاله ران</option><option>اطراف مقعد</option><option>ناحیه تناسلی خارجی</option><option>سایر / نامشخص</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="consent"><span data-fa="می‌دانم این نسخه ابزار تشخیصی نیست. تصویر در این نمونه به سرور ارسال یا ذخیره نمی‌شود." data-en="I understand this is not a diagnostic tool. In this prototype, the image is not uploaded or stored.">می‌دانم این نسخه ابزار تشخیصی نیست. تصویر در این نمونه به سرور ارسال یا ذخیره نمی‌شود.</span></label>
+<div class="actions"><button class="primary" id="submit" disabled data-fa="نمایش خلاصه اطلاعات" data-en="Show intake summary">نمایش خلاصه اطلاعات</button><button class="secondary" id="reset" data-fa="پاک کردن فرم" data-en="Clear form">پاک کردن فرم</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<aside class="card">
+<h3 data-fa="گروه‌های تشخیص افتراقی هدف" data-en="Planned differential categories">گروه‌های تشخیص افتراقی هدف</h3>
+<p class="muted" data-fa="این موارد دسته‌های پژوهشی آینده هستند، نه نتیجه بررسی عکس شما." data-en="These are future research categories, not findings from your image.">این موارد دسته‌های پژوهشی آینده هستند، نه نتیجه بررسی عکس شما.</p>
+<div><span class="tag">Condyloma / HPV</span><span class="tag">Molluscum</span><span class="tag">Pearly penile papules</span><span class="tag">Fordyce spots</span><span class="tag">Skin tags</span><span class="tag">Inflammatory dermatoses</span><span class="tag">Potentially serious lesions</span></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3 data-fa="موارد نیازمند ارزیابی حضوری" data-en="When to seek in-person care">موارد نیازمند ارزیابی حضوری</h3>
+<ul class="side-list"><li data-fa="زخم، خونریزی، تغییر رنگ غیرمعمول یا رشد سریع" data-en="Ulceration, bleeding, unusual pigmentation, or rapid growth">زخم، خونریزی، تغییر رنگ غیرمعمول یا رشد سریع</li><li data-fa="درد قابل توجه، ترشح یا علائم عفونت" data-en="Significant pain, discharge, or signs of infection">درد قابل توجه، ترشح یا علائم عفونت</li><li data-fa="ضایعه پایدار یا تشخیص نامشخص" data-en="Persistent lesion or uncertain diagnosis">ضایعه پایدار یا تشخیص نامشخص</li></ul>
+<div class="alert" data-fa="در صورت وجود زخم، خونریزی، تغییر سریع یا درد شدید، ارزیابی حضوری را به تأخیر نیندازید. تشخیص زگیل تناسلی معمولاً به معاینه بالینی نیاز دارد؛ گاهی نمونه‌برداری ضروری است." data-en="Do not delay in-person assessment for ulceration, bleeding, rapid change, or severe pain. Genital wart diagnosis generally requires clinical examination; biopsy is sometimes necessary.">در صورت وجود زخم، خونریزی، تغییر سریع یا درد شدید، ارزیابی حضوری را به تأخیر نیندازید. تشخیص زگیل تناسلی معمولاً به معاینه بالینی نیاز دارد؛ گاهی نمونه‌برداری ضروری است.</div>
+</aside></div></main>
+<footer>GenitalVision AI · Prototype 0.1 · No diagnostic inference · No image upload</footer>
+<script>
+const $=id=>document.getElementById(id);let lang='fa',objectUrl=null;
+$('photo').addEventListener('change',()=>{const f=$('photo').files[0];if(objectUrl)URL.revokeObjectURL(objectUrl);$('preview').style.display='none';if(!f)return;if(!f.type.startsWith('image/')){alert(lang==='fa'?'فایل تصویری انتخاب کنید.':'Please choose an image file.');$('photo').value='';return}objectUrl=URL.createObjectURL(f);$('preview').src=objectUrl;$('preview').style.display='block';$('fileInfo').textContent=f.name+' · '+Math.round(f.size/1024)+' KB'});
+$('consent').addEventListener('change',()=>$('submit').disabled=!$('consent').checked);
+$('submit').addEventListener('click',()=>{const vals=['duration','growth','symptoms','site'].map(id=>$(id).value||'—');$('result').style.display='block';$('result').textContent=lang==='fa'?'اطلاعات فرم ثبت شد. این نسخه مدل تشخیصی ندارد و هیچ نتیجه‌ای درباره HPV یا سایر بیماری‌ها تولید نمی‌کند. لطفاً برای ارزیابی ضایعه به پزشک متخصص پوست یا اورولوژی مراجعه کنید.':'Your intake information is ready. This build has no diagnostic model and makes no inference about HPV or other conditions. Please consult a dermatologist or urologist for assessment.'});
+$('reset').addEventListener('click',()=>{['photo','duration','growth','symptoms','site','consent'].forEach(id=>$(id).value='');$('consent').checked=false;$('submit').disabled=true;$('preview').style.display='none';$('fileInfo').textContent='';$('result').style.display='none';if(objectUrl)URL.revokeObjectURL(objectUrl)});
+$('langBtn').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';$('langBtn').textContent=lang==='fa'?'English':'فارسی';document.querySelectorAll('[data-fa]').forEach(el=>el.textContent=el.dataset[lang])});
+</script>
+</body></html>
