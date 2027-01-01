@@ -30,6 +30,8 @@ def norm_license(value: object) -> str:
     value = value.strip("/")
     value = re.sub(r"/(?:[0-9.]+)$", "", value)
     value = value.replace("_", "-").replace(" ", "-")
+    if value in {"by", "by-sa", "by-nc", "by-nd", "by-nc-sa", "by-nc-nd"}:
+        value = "cc-" + value
     aliases = {"cc-by-4.0": "cc-by", "cc-by-sa-4.0": "cc-by-sa",
                "cc0-1.0": "cc0", "cc-zero": "cc0"}
     return aliases.get(value, value)
