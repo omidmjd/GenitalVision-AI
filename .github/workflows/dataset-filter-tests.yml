@@ -22,4 +22,4 @@ jobs:
           python-version: "3.11"
       - name: Run metadata filter unit tests
         working-directory: training
-        run: python -m unittest -v test_prepare_public_dataset.py
+        run: python -m unittest -v test_prepare_public_dataset.py test_validate_manifest.py
