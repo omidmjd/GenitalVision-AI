@@ -33,6 +33,15 @@ class PublicDatasetFilterTests(unittest.TestCase):
                "modalities": "clinical", "caption": "Reprinted with permission"}
         self.assertFalse(candidate(row, "laion-derm-00")[0])
 
+    def test_laion_share_alike_is_rejected_for_simpler_rights(self):
+        row = {"license_code": "CC BY-SA", "derm_match": "1", "modalities": "clinical"}
+        self.assertFalse(candidate(row, "laion-derm-00")[0])
+
+    def test_laion_non_clinical_content_type_is_rejected(self):
+        row = {"license_code": "CC BY", "derm_match": "1",
+               "modalities": "clinical", "content_type": "histopathology"}
+        self.assertFalse(candidate(row, "laion-derm-00")[0])
+
 
 if __name__ == "__main__":
     unittest.main()
