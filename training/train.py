@@ -115,10 +115,10 @@ def main():
     if unknown:
         raise SystemExit(f"Unknown labels: {unknown}")
     counts = df.groupby("label").patient_id.nunique()
-    too_small = counts[counts < 5]
+    too_small = counts[counts < 6]
     if len(too_small):
         raise SystemExit(
-            "At least five distinct patients per represented class are required "
+            "At least six distinct patients per represented class are required "
             "for this starter 5-fold split. Classes needing more patients: "
             + ", ".join(f"{k}={v}" for k, v in too_small.items())
         )
