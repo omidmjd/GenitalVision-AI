@@ -3,6 +3,8 @@
 ## Phase 0 — repository and safe prototype
 - [x] Create repository structure and project scope
 - [x] Responsive Persian/English web intake prototype
+- [x] Structured clinical history, symptom checklist, local image validation, and printable visit summary
+- [x] Explicit no-inference status and local-only privacy messaging
 - [x] Local-only image preview; no upload or persistence
 - [x] API health-check scaffold; inference disabled
 
