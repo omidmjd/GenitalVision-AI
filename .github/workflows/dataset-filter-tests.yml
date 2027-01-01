@@ -1,0 +1,25 @@
+name: Dataset metadata filter tests
+
+on:
+  push:
+    paths:
+      - "training/prepare_public_dataset.py"
+      - "training/test_prepare_public_dataset.py"
+      - ".github/workflows/dataset-filter-tests.yml"
+  pull_request:
+    paths:
+      - "training/prepare_public_dataset.py"
+      - "training/test_prepare_public_dataset.py"
+      - ".github/workflows/dataset-filter-tests.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run metadata filter unit tests
+        working-directory: training
+        run: python -m unittest -v test_prepare_public_dataset.py
