@@ -30,6 +30,9 @@ class ManifestValidationTests(unittest.TestCase):
                 "third_party_content_excluded": "yes",
                 "ai_training_allowed": "yes",
                 "clinical_relevance_reviewed": "yes",
+                "privacy_screened": "yes",
+                "no_identifying_features": "yes",
+                "adult_patient_confirmed": "yes",
                 "label_evidence": "synthetic unit-test label",
                 "reviewer": "test-reviewer",
                 "approval_status": "approved",
@@ -58,6 +61,13 @@ class ManifestValidationTests(unittest.TestCase):
         frame.to_csv(self.manifest, index=False)
         errors = validate_manifest(self.manifest, self.root)
         self.assertTrue(any("AI-training permission" in e for e in errors))
+
+    def test_unreviewed_privacy_is_rejected(self):
+        frame = pd.read_csv(self.manifest, dtype=str).fillna("")
+        frame.loc[0, "privacy_screened"] = "no"
+        frame.to_csv(self.manifest, index=False)
+        errors = validate_manifest(self.manifest, self.root)
+        self.assertTrue(any("privacy screening" in e for e in errors))
 
     def test_hash_mismatch_is_rejected(self):
         frame = pd.read_csv(self.manifest, dtype=str).fillna("")
