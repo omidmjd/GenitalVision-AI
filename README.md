@@ -27,7 +27,7 @@ Open `frontend/web/index.html` in a modern browser. No server or internet connec
 
 ## Development status
 
-See [docs/ROADMAP.md](docs/ROADMAP.md). All AI inference and patient-data workflows remain disabled until clinical, privacy, security, and regulatory requirements are met.
+See [docs/ROADMAP.md](docs/ROADMAP.md), the [dataset and annotation protocol](docs/DATASET-ANNOTATION-PROTOCOL.md), and the [model card template](docs/MODEL-CARD-TEMPLATE.md). All AI inference and patient-data workflows remain disabled until clinical, privacy, security, and regulatory requirements are met.
 
 ## License
 
