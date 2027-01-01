@@ -27,7 +27,7 @@ Open `frontend/web/index.html` in a modern browser. No server or internet connec
 
 ## Development status
 
-See [docs/ROADMAP.md](docs/ROADMAP.md), the [dataset and annotation protocol](docs/DATASET-ANNOTATION-PROTOCOL.md), and the [model card template](docs/MODEL-CARD-TEMPLATE.md). All AI inference and patient-data workflows remain disabled until clinical, privacy, security, and regulatory requirements are met.
+See [docs/ROADMAP.md](docs/ROADMAP.md), the [dataset and annotation protocol](docs/DATASET-ANNOTATION-PROTOCOL.md), the [GenitalVision-Net dual-track data strategy](docs/GENITALVISION-NET-DATA-STRATEGY.md), the [clinical collection protocol template](docs/CLINICAL-COLLECTION-PROTOCOL-TEMPLATE.md), and the [model card template](docs/MODEL-CARD-TEMPLATE.md). The initial EfficientNet-B0 research training scaffold is in [training/](training/). It requires approved local data and does not enable API inference. All AI inference and patient-data workflows remain disabled until clinical, privacy, security, and regulatory requirements are met.
 
 ## License
 
