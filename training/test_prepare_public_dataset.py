@@ -42,6 +42,19 @@ class PublicDatasetFilterTests(unittest.TestCase):
                "modalities": "clinical", "content_type": "histopathology"}
         self.assertFalse(candidate(row, "laion-derm-00")[0])
 
+    def test_laion_missing_content_type_is_rejected(self):
+        row = {"license_code": "CC BY", "derm_match": "1",
+               "modalities": "clinical", "caption": "Clinical photograph of genital warts"}
+        ok, reason = candidate(row, "laion-derm-00")
+        self.assertFalse(ok)
+        self.assertEqual(reason, "content_type_missing_or_not_clinical_photo")
+
+    def test_laion_explicit_clinical_photo_is_candidate(self):
+        row = {"license_code": "CC BY", "derm_match": "1",
+               "modalities": ["clinical"], "content_type": "clinical_photo",
+               "caption": "Clinical photograph of genital warts"}
+        self.assertTrue(candidate(row, "laion-derm-00")[0])
+
     def test_unrelated_body_site_is_not_queued(self):
         row = {"license_code": "CC BY", "derm_match": "1",
                "modalities": "clinical", "content_type": "clinical_photo",
