@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 
 ALLOWED_LAION = {"cc0", "cc-by"}
+GENITAL_TERMS = re.compile(r"genital|anogenital|penis|penile|vulva|vulvar|vaginal|scrot|perianal|anal\\s+(?:lesion|wart)|condylom|hpv|herpes simplex|molluscum contagiosum", re.IGNORECASE)
+
 THIRD_PARTY_RE = re.compile(
     r"reprint(?:ed)?|adapt(?:ed)? with permission|courtesy of|used with permission|"
     r"copyright (?:belongs|held)|©\s", re.IGNORECASE
@@ -72,6 +74,13 @@ def candidate(row: dict[str, str], source: str) -> tuple[bool, str]:
             return False, "not_prefiltered_as_clinical_photo"
     else:
         raise ValueError(f"Unsupported source: {source}")
+
+    searchable_text = " ".join(str(row.get(k, "")) for k in
+                             ("caption", "caption_title", "label", "mentions", "title",
+                              "abstract", "keywords", "conditions", "diagnosis", "body_site",
+                              "figure_label"))
+    if not GENITAL_TERMS.search(searchable_text):
+        return False, "no_genital_relevance_keyword_for_manual_queue"
 
     if has_third_party_notice(row):
         return False, "possible_third_party_material_manual_rights_check_required"
