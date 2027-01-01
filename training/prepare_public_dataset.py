@@ -51,7 +51,7 @@ def candidate(row: dict[str, str], source: str) -> tuple[bool, str]:
 
     if source == "laion-derm-00":
         if lic not in ALLOWED_LAION:
-            return False, "license_not_in_CC0_BY_BY-SA_allowlist"
+            return False, "license_not_in_CC0_or_plain_CC_BY_allowlist"
         if str(row.get("derm_match", "")).strip() not in {"1", "1.0", "true", "True"}:
             return False, "not_prefiltered_as_dermatology"
         modalities = row.get("modalities", "")
