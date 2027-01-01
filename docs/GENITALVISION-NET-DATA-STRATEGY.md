@@ -68,3 +68,22 @@ train.py expects a CSV manifest with columns: image_path, patient_id, label. Pat
 - An earlier proof-of-concept study reported only 261 images across herpes, warts, and condylomas, illustrating the small-data challenge: https://analesranm.es/revista/2022/139_03/13903_rev07
 
 These studies inform scope and methodology; their images are not assumed to be reusable by this project.
+
+
+## Licence audit update (2027-01-01)
+The following restrictions were checked against the source pages:
+- STI Atlas states that its images are free to download for teaching, asks users not to redistribute or alter them, and does not grant an explicit AI-training licence. Therefore do not use STI Atlas images to train, validate, or test GenitalVision-Net unless the rights holder grants written permission for this exact use. It may be used as a clinical education/reference resource within its stated terms.
+- DermNet's freely viewable/watermarked website images are not eligible for AI training. DermNet's image licence expressly prohibits using website images for AI training/testing. Its separate AI dataset is paid and requires a specific licence; do not scrape the website.
+- LAION Derm 00 is a candidate source only at the individual-sample level. Its dataset card identifies CC0, CC BY, and CC BY-SA samples; preserve per-image licence_code, licence_url, and attribution. Exclude samples with third-party/reproduced material or unclear provenance. The dataset is dermatology-wide, not an anogenital-specific labelled dataset, so clinical relevance and diagnosis must be independently reviewed.
+- LAION Derm 01 contains NC and/or ND samples; exclude it from any commercial-intent or model-release pipeline unless a separate rights review confirms the exact permitted use. Do not assume that a dataset being downloadable makes every sample reusable.
+- DermaLit-140k has a small open image tier and a per-item licence field. For the initial permissive subset, retain only samples explicitly marked plain CC BY after checking the source article and attribution record. Exclude NC/ND and all metadata-only/copyright-restricted samples from image training. Most open-tier figures are not clinical photographs, so filter image type and manually review relevance.
+
+### Source links and checks
+- STI Atlas image-use statement: https://stiatlas.org/SearchAtlas.aspx
+- DermNet AI-training prohibition: https://dermnetnz.org/image-licence
+- DermNet separate paid AI dataset: https://dermnetnz.org/dermatology-image-dataset
+- LAION Derm 00 per-item CC0/BY/BY-SA terms: https://huggingface.co/datasets/laion/laion-derm-00
+- LAION Derm 01 NC/ND warning: https://huggingface.co/datasets/laion/laion-derm-01
+- DermaLit-140k open tier and per-item licence details: https://huggingface.co/datasets/laion/DermaLit-140k
+
+**Operational rule:** No images are committed to this GitHub repository. Store only source URLs, licence evidence, attribution, labels, and hashes in a controlled manifest. Download only samples whose rights have been checked and whose terms permit the intended research/training use. The clinical track remains protocol-only until ethics approval and consent are in place. No patient images are to be sent through ChatGPT, public GitHub, or ordinary messaging.
