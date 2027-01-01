@@ -1,0 +1,38 @@
+import unittest
+
+from prepare_public_dataset import candidate, norm_license
+
+
+class PublicDatasetFilterTests(unittest.TestCase):
+    def test_license_normalization(self):
+        self.assertEqual(norm_license("https://creativecommons.org/licenses/by/4.0/"), "cc-by")
+        self.assertEqual(norm_license("CC BY-SA"), "cc-by-sa")
+        self.assertEqual(norm_license("CC BY-NC"), "cc-by-nc")
+
+    def test_laion_clinical_cc_by_is_candidate(self):
+        row = {"license_code": "CC BY", "derm_match": "1",
+               "modalities": "clinical, histopathology", "caption": "Clinical presentation"}
+        self.assertTrue(candidate(row, "laion-derm-00")[0])
+
+    def test_laion_nc_is_rejected(self):
+        row = {"license_code": "CC BY-NC", "derm_match": "1", "modalities": "clinical"}
+        self.assertFalse(candidate(row, "laion-derm-00")[0])
+
+    def test_dermalit_ai_restricted_is_rejected(self):
+        row = {"license": "CC BY", "image_type": "clinical photograph",
+               "terms_restrict_ai": "True"}
+        self.assertFalse(candidate(row, "dermalit-140k")[0])
+
+    def test_dermalit_plain_cc_by_clinical_is_candidate(self):
+        row = {"license": "CC BY", "image_type": "clinical photograph",
+               "terms_restrict_ai": "False", "caption": "Clinical photograph"}
+        self.assertTrue(candidate(row, "dermalit-140k")[0])
+
+    def test_third_party_reprint_is_rejected(self):
+        row = {"license_code": "CC BY", "derm_match": "1",
+               "modalities": "clinical", "caption": "Reprinted with permission"}
+        self.assertFalse(candidate(row, "laion-derm-00")[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
