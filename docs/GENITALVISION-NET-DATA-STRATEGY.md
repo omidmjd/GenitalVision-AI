@@ -102,3 +102,19 @@ python -m unittest test_prepare_public_dataset.py
 ```
 
 The LAION Derm 00 filter keeps only CC0 and plain CC BY metadata rows pre-tagged as dermatology and clinical modality; CC BY-SA is excluded as a conservative project rule. If a content_type field is present, only clinical_photo is retained. A keyword prefilter also requires a genital/anogenital term in the caption or article metadata; this may miss relevant cases and cannot establish diagnosis. The DermaLit filter keeps only plain CC BY clinical-photo rows and rejects rows marked `terms_restrict_ai`. Both filters flag likely third-party/reprint notices. These are conservative metadata prefilters, not legal clearance: every retained sample still needs source-article review, rights-holder/provenance verification, human clinical relevance review, and an approved diagnosis label. The output queue must be stored outside the public repository. The script's output is not a training manifest and must never be fed directly into model training.
+
+
+## Mandatory pre-training manifest gate
+
+Before any model training, run:
+
+```bash
+cd training
+python -m pip install pandas
+python validate_manifest.py --manifest /secure/path/approved_manifest.csv --image-root /secure/path/approved_images
+python -m unittest -v test_prepare_public_dataset.py test_validate_manifest.py
+```
+
+The training entry point also invokes this validator and stops if any row lacks a permitted CC0/plain CC BY licence, source URL, licence URL, explicit AI-training approval, third-party exclusion review, clinical relevance review, label evidence, reviewer approval, local image file, or matching SHA-256 digest. Each represented class must have at least six distinct patient-group IDs for the starter split. Use pseudonymous patient-group IDs generated and held under institutional governance; never put names, dates of birth, contact details, or the re-identification key in the manifest or repository.
+
+The validator tests use synthetic byte strings only; they are software tests, not patient data and not evidence that a real dataset is licensed or clinically suitable. The validator is a conservative engineering gate, not legal advice or clinical validation.
