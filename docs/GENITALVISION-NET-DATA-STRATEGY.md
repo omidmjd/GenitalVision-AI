@@ -87,3 +87,18 @@ The following restrictions were checked against the source pages:
 - DermaLit-140k open tier and per-item licence details: https://huggingface.co/datasets/laion/DermaLit-140k
 
 **Operational rule:** No images are committed to this GitHub repository. Store only source URLs, licence evidence, attribution, labels, and hashes in a controlled manifest. Download only samples whose rights have been checked and whose terms permit the intended research/training use. The clinical track remains protocol-only until ethics approval and consent are in place. No patient images are to be sent through ChatGPT, public GitHub, or ordinary messaging.
+
+
+## Metadata-only candidate filter
+
+A starter filter is available at `training/prepare_public_dataset.py`. It reads a locally exported metadata CSV and writes a metadata review queue; it does **not** download, open, copy, or upload image files.
+
+Example (run from the `training/` directory):
+
+```bash
+python prepare_public_dataset.py --source laion-derm-00 --input /secure/path/laion_metadata.csv --output /secure/path/laion_review_queue.csv
+python prepare_public_dataset.py --source dermalit-140k --input /secure/path/dermalit_metadata.csv --output /secure/path/dermalit_review_queue.csv
+python -m unittest test_prepare_public_dataset.py
+```
+
+The LAION Derm 00 filter keeps only CC0/CC BY/CC BY-SA metadata rows pre-tagged as dermatology and clinical modality. The DermaLit filter keeps only plain CC BY clinical-photo rows and rejects rows marked `terms_restrict_ai`. Both filters flag likely third-party/reprint notices. These are conservative metadata prefilters, not legal clearance: every retained sample still needs source-article review, rights-holder/provenance verification, human clinical relevance review, and an approved diagnosis label. The output queue must be stored outside the public repository. The script's output is not a training manifest and must never be fed directly into model training.
