@@ -62,8 +62,8 @@ def candidate(row: dict[str, str], source: str) -> tuple[bool, str]:
         if "clinical" not in modality_text:
             return False, "not_prefiltered_as_clinical_modality"
         content_type = str(row.get("content_type", "")).strip().lower()
-        if content_type and content_type != "clinical_photo":
-            return False, "content_type_not_clinical_photo"
+        if content_type != "clinical_photo":
+            return False, "content_type_missing_or_not_clinical_photo"
     elif source == "dermalit-140k":
         if lic != "cc-by":
             return False, "not_plain_CC_BY"
