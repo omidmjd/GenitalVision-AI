@@ -13,6 +13,7 @@
 - [ ] Determine medical-device and software regulatory obligations in each target market
 
 ## Phase 2 — dataset
+- [x] Draft consent-first dataset and expert-annotation protocol (approval still required before collection)
 - [ ] Source images only with documented lawful basis and explicit consent where required
 - [ ] Expert labels with adjudication; include mimics and important dangerous differentials
 - [ ] Record acquisition device, body-site category, image quality, and relevant metadata safely
@@ -21,6 +22,7 @@
 
 ## Phase 3 — model research
 - [ ] Establish clinician baseline and non-AI comparator
+- [x] Add unfilled model-card template and clinical release criteria
 - [ ] Train detection/classification models on approved de-identified data
 - [ ] Calibrate probabilities; evaluate sensitivity, specificity, PPV, NPV, AUROC and subgroup performance
 - [ ] Define abstention/uncertainty behavior and urgent referral triggers
